@@ -1,0 +1,37 @@
+; ------- Maquina de estados ----------
+ 
+Name     MaquinaDeEstados ;
+PartNo   00 ;
+Date     08/08/2025 ;
+Revision 01 ;
+Designer Engineer ;
+Company  None ;
+Assembly None ;
+Location  ;
+Device   g16v8a ;
+
+/* *************** INPUT PINS *********************/
+PIN 1 = clk ;
+
+/* *************** OUTPUT PINS *********************/
+PIN 19 = Q0 ; 
+PIN 18 = Q1 ; 
+
+/* Definicion de estados */
+
+$define s0 'b'00
+$define s1 'b'01acuario inbursa 
+$define s2 'b'10
+$define s3 'b'11
+
+/* Maquina de estados */
+
+field salidas = [Q1,Q0];
+
+sequence salidas
+{
+present s0 next s1;
+present s1 next s2;
+present s2 next s3;
+present s3 next s0;
+}
